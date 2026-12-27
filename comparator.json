@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos721.erdos_721.lower_bound",
+    "Erdos721.cao_explicit",
+    "Erdos721.cao_quadratic_log_lower",
+    "Erdos721.cao_lower_bound",
+    "Erdos721.superpolynomial_lower",
+    "Erdos721.cao_W_explicit",
+    "Erdos721.cao_W_lower"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,184 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Explicit Quadratic-Log Lower Bound for W(3, k) and Erdős Problem 721 Lower Bound in Pure-Mathlib Lean 4.36.0"
+  description: >-
+    Self-contained, 1,170-line, 100% pure-Mathlib (zero project dependencies, zero sorry,
+    zero native_decide, default heartbeats, standard axioms only) Lean 4.36.0 formalization
+    establishing the explicit quadratic-log off-diagonal van der Waerden lower bound
+    Green14.W 3 k >= exp((log k)^2 / 6000) for all k >= 2^5200 and proving the verbatim
+    Google DeepMind Formal Conjectures target Erdos721.erdos_721.lower_bound
+    (HunterLowerBound) alongside Erdos721.cao_explicit, Erdos721.cao_quadratic_log_lower,
+    Erdos721.cao_lower_bound, Erdos721.superpolynomial_lower, Erdos721.cao_W_explicit, and
+    Erdos721.cao_W_lower. The proof uses deterministic finite second-moment averaging over
+    ZMod p, a growing-dimensional Behrend sphere, uniform growing-dimensional floor-volume
+    control, Bertrand's postulate, and Mathlib's Hales-Jewett theorem, with zero probability
+    spaces, zero measure theory, and zero Fourier analysis.
+  authors:
+    - name: "Helton091"
+      github: "Helton091"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Helton091"
+      github: "Helton091"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05D10", "11B25", "11B75"]
+
+sources:
+  - title: "Explicit Deterministic Finite-Averaging Proof of W(3, k) >= exp((log k)^2 / 6000) for k >= 2^5200 in Lean 4"
+    authors:
+      - "Helton091"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Independent 1,170-line pure-Mathlib Lean 4.36.0 proof with explicit constants
+      c = 1/6000, K = 2^5200 using deterministic finite averaging over ZMod p (zero
+      probability spaces, zero measure theory, zero Fourier analysis). Mathematical priority
+      for the exp(c (log k)^2) asymptotic order belongs to Haitao Cao (arXiv:2609.31798,
+      2026), building on Ben Green (arXiv:2102.01543, 2022) and Zach Hunter
+      (arXiv:2111.01099, 2022). Earlier independent GitHub Lean formalizations exist at
+      shaivsaga/formal-conjectures-proofs (Green14HunterVDW/Solution.lean) and
+      lefttosolve2/open-math-agents (Erdos721.erdos_721.lower_bound.lean).
+  - title: "Quadratic-log lower bound for W(3, k)"
+    authors:
+      - "Haitao Cao"
+    id: "https://arxiv.org/abs/2609.31798"
+    type: "paper"
+    location: "arXiv:2609.31798 (2026)"
+    relationship: "background"
+  - title: "Improved lower bounds for van der Waerden numbers"
+    authors:
+      - "Zach Hunter"
+    id: "https://arxiv.org/abs/2111.01099"
+    type: "paper"
+    location: "Combinatorica 42 (2022), 1231-1252"
+    relationship: "background"
+  - title: "New lower bounds for van der Waerden numbers"
+    authors:
+      - "Ben Green"
+    id: "https://arxiv.org/abs/2102.01543"
+    type: "paper"
+    location: "Forum of Mathematics, Pi 10 (2022)"
+    relationship: "background"
+  - title: "Erdős Problem 721"
+    authors:
+      - "Thomas Bloom (ed.)"
+    id: "https://www.erdosproblems.com/721"
+    type: "other"
+    location: "erdosproblems.com/721"
+    relationship: "background"
+  - title: "OEIS Sequence A007783: Mixed Van der Waerden numbers w(n, 3; 2)"
+    id: "https://oeis.org/A007783"
+    type: "other"
+    location: "https://oeis.org/A007783"
+    relationship: "background"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/721.lean"
+    relationship: "adapts"
+    note: >-
+      Definitions Erdos721.HasColorAP, Erdos721.Forces, Erdos721.HunterLowerBound, and
+      theorem header Erdos721.erdos_721.lower_bound match this Apache-2.0 file
+      character-for-character (0 formal_proof links on main as of 2026-12-27).
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/14.lean"
+    relationship: "adapts"
+    note: >-
+      Definitions Set.IsAPOfLengthWith, Set.IsAPOfLength, Green14.mixedMonoAPGuaranteeSet,
+      and Green14.W match this Apache-2.0 file character-for-character.
+  - id: "https://github.com/shaivsaga/formal-conjectures-proofs/blob/d50b61d12aae32173f996c9bf6cafcbbeae4b4bd/proofs/GreensOpenProblems/Green14HunterVDW/Solution.lean"
+    relationship: "other"
+    note: >-
+      Prior independent GitHub Lean 4 formalization establishing a quadratic-log lower bound
+      in the Green14 setting (related to PALOMAR-2026-12-19-000147).
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/0ea4a3fe08e93808f7d3b42f3b46fe734522e73c/proofs/Erdos721.erdos_721.lower_bound.lean"
+    relationship: "other"
+    note: >-
+      Prior independent GitHub Lean 4 formalization targeting DeepMind's
+      Erdos721.erdos_721.lower_bound declaration.
+
+status:
+  scope: >-
+    For comparator.json, unconditionally proves all seven target theorems
+    (Erdos721.erdos_721.lower_bound, Erdos721.cao_explicit, Erdos721.cao_quadratic_log_lower,
+    Erdos721.cao_lower_bound, Erdos721.superpolynomial_lower, Erdos721.cao_W_explicit,
+    Erdos721.cao_W_lower) in Lean 4.36.0 using 100% pure Mathlib (zero project deps) and
+    standard axioms [propext, Classical.choice, Quot.sound] only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex (gpt-6.3-astra)", "Google Gemini (Antigravity)"]
+      framework: "Antigravity multi-agent research workflow"
+      tool_setup: >-
+        Lean 4.36.0 + Mathlib (fc4f59e577feb1a4956671bc04ac18aaaf8cd842) pure-kernel
+        formalization, independent Stage-2 non-author audit (64/64 public declarations),
+        adversarial non-vacuity smoke verification, and local Lean.Kernel.isDefEq comparator
+        verification under default heartbeats.
+      cost:
+        hardware: "Local workstation (multi-core CPU)"
+      prompting_notes: "Human-directed mathematical proof engineering and Lean 4 formalization with independent non-author Stage-2 verification."
+  notes: >-
+    Formalization was developed under human direction with AI agent assistance and
+    independently audited under the pinned Lean 4.36.0 kernel using only standard axioms.
+
+fidelity:
+  divergences: >-
+    None. All Erdos721 definitions/statements match FormalConjectures/ErdosProblems/721.lean
+    and all Green14 definitions match FormalConjectures/GreensOpenProblems/14.lean
+    character-for-character; Hales-Jewett guarantees (Green14.mixedMonoAPGuaranteeSet 3 k).Nonempty
+    for every k >= 3, excluding any sInf empty-set pathology.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Passed all 5 Stage-2 independent non-author Lean 4.36.0 audit gates: verbatim SHA-256
+    check, 0/24 + 0/3 extended static guard hits (raw & stripped), cold serial compile with
+    pure pinned Mathlib LEAN_PATH ONLY (-DwarningAsError=true, 0 warnings), 64/64 public
+    declaration axiom audit, 10/10 byte-exact FormalConjectures definition matches, 8/8
+    adversarial non-vacuity smoke tests, and local Lean.Kernel.isDefEq comparator check
+    (7/7 theorems + 8/8 transitive local defs).
+
+alignment:
+  namespace: "Erdos721"
+  statements:
+    - source: "Erdős Problem 721 lower bound: Hunter's bound W(3, k) >= exp(c (log k)^2 / log log k) (FormalConjectures/ErdosProblems/721.lean verbatim target)"
+      lean: "Erdos721.erdos_721.lower_bound"
+      module: "Challenge"
+      status: "proved"
+      note: "Matches FormalConjectures/ErdosProblems/721.lean character-for-character; derived directly from Erdos721.cao_explicit with c = 1/6000, K = 2^5200."
+    - source: "Explicit quadratic-log lower bound: for all k >= 2^5200, there exists N with ¬ Forces N k and exp((log k)^2 / 6000) <= N + 1"
+      lean: "Erdos721.cao_explicit"
+      module: "Challenge"
+      status: "proved"
+      note: "Core deterministic finite-averaging theorem over ZMod p with growing-dimensional Behrend sphere."
+    - source: "Eventual quadratic-log lower bound in Erdos721.Forces formulation"
+      lean: "Erdos721.cao_quadratic_log_lower"
+      module: "Challenge"
+      status: "proved"
+      note: "Witnessed directly by c = 1/6000, K = 2^5200."
+    - source: "Named CaoLowerBound proposition"
+      lean: "Erdos721.cao_lower_bound"
+      module: "Challenge"
+      status: "proved"
+      note: "Equals Erdos721.cao_quadratic_log_lower."
+    - source: "Unconditional superpolynomial lower bound: for every d, eventually k^d < N + 1 with ¬ Forces N k"
+      lean: "Erdos721.superpolynomial_lower"
+      module: "Challenge"
+      status: "proved"
+      note: "Immediate corollary of Erdos721.cao_quadratic_log_lower."
+    - source: "Explicit quadratic-log lower bound directly in verbatim Green14.W: for all k >= 2^5200, exp((log k)^2 / 6000) <= Green14.W 3 k"
+      lean: "Erdos721.cao_W_explicit"
+      module: "Challenge"
+      status: "proved"
+      note: "Bridged from Erdos721.cao_explicit to verbatim Green14.W 3 k via Mathlib's Hales-Jewett theorem."
+    - source: "Eventual quadratic-log lower bound directly in verbatim Green14.W"
+      lean: "Erdos721.cao_W_lower"
+      module: "Challenge"
+      status: "proved"
+      note: "Witnessed by c = 1/6000, K = 2^5200 from Erdos721.cao_W_explicit."
